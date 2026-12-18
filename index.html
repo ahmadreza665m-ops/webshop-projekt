@@ -1,26 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Min butik</title>
-    <script type="module" src="style.css"></script>
-</head>
-<body>
-<!-- Butik övre del-->
-    <header> 
-        <h1>Min butik</h1>
-        <p>Upptäck våra produkter</p>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Butik övre del-->
+    <header>
+      <h1>Min butik</h1>
+      <p>Upptäck våra produkter</p>
     </header>
-    
 
+    <!-- hemsidans huvudinnehåll-->
+    <main>
+      <section class="catalog">
+        <h2>produkter</h2>
 
+        <!-- filtrering -->
+        <div class="controls">
+          <!-- kategory meny-->
+          <label>
+            category
+            <select id="category">
+              <option value="All">Alla produkter</option>
+              <!-- resten fylls med java script-->
+            </select>
+          </label>
 
+          <!-- sortera produkter-->
+          <label
+            >Sortering
+            <select id="sort">
+              <option value="default">Standard</option>
+              <option value="low">Lägsta pris</option>
+              <option value="high">Högsta pris</option>
+              <option value="az">A-Ö</option>
+              <option value="za">Ö-A</option>
+            </select>
+          </label>
+        </div>
+        <!--visar fel från js om det blir nåt-->
+        <p id="status" role="status"></p>
 
+        <!-- fylls med produkter med js-->
+        <div id="products"></div>
+      </section>
 
+      <section class="cart">
+        <h2>varukorg</h2>
 
+        <!-- js visar produkterna senare-->
+        <div id="cart"></div>
 
+        <!-- total summa som uppdateras-->
+        <p>Totalt: <strong id="total">0,00 USD</strong></p>
+
+        <!-- beställning knapp-->
+        <button id="order">Beställ</button>
+      </section>
+    </main>
+    <!-- hemsidans under del-->
+
+    <footer>
+      <h3>Min butik</h3>
+      <p>Upptäck våra produkter till bra priser.</p>
+
+      <p>Kontakt: info@minbutik.se</p>
+
+      <p>2026 Min butik. Alla rättigheter förbehållna.</p>
+    </footer>
 
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
