@@ -19,6 +19,7 @@ const loadproducts = async () => {
 
     products = data.products
     renderProducts(products)
+    showcategories()
 
   } catch (error) {
     statusEl.textContent = error.message;
@@ -41,3 +42,19 @@ const renderProducts = (list) => {
     
 };
 loadproducts()
+
+const showcategories = () => {
+  let categories = []
+
+  products.forEach(product => {
+    if (!categories.includes(product.category))
+      categories.push(product.category)
+    
+  })
+
+  categories.forEach(category => {
+    categoryEl.innerHTML += `<option>${category}</option>`
+  })
+  
+
+}
