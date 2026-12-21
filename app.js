@@ -36,6 +36,8 @@ const renderProducts = (list) => {
     <img src= "${product.thumbnail}" alt ="${product.title}">
     <p>${product.price} USD </p>
     <p>${product.title}</p>
+    <button onclick="addToCart (${product.id})">
+    Lägg i kundvagn </button>
     </div>`
   })
   productsEl.innerHTML = html
@@ -80,6 +82,25 @@ const updateProducts = () => {
   renderProducts(list)
     
 }
+
+const addToCart = (id) => {
+  const existing = cart.find (item => item.id === id)
+  if (existing) {
+    existing.quantity ++
+  } else {
+    cart.push({id:id,quantity:1})
+  }
+  console.log(cart)
+
+}
+
+
+
+
+
+
 categoryEl.addEventListener("change",updateProducts)
 sortEl.addEventListener("change",updateProducts)
+
+
 
