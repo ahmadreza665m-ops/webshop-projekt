@@ -59,3 +59,27 @@ const showcategories = () => {
 
 }
 
+
+const updateProducts = () => {
+  let list = [...products] 
+  if (categoryEl.value !== "All") {
+    list = list.filter(product => product.category === categoryEl.value)
+
+  } if (sortEl.value === "low") {
+    list.sort((a,b)=> a.price - b.price)
+  }
+  if (sortEl.value === "high") {
+    list.sort((a,b)=> b.price - a.price)
+  }
+  if(sortEl.value === "az") {
+    list.sort ((a,b)=> a.title.localeCompare(b.title))
+  }
+  if (sortEl.value === "za") {
+    list.sort((a,b)=> b.title.localeCompare(a.title))
+  }
+  renderProducts(list)
+    
+}
+categoryEl.addEventListener("change",updateProducts)
+sortEl.addEventListener("change",updateProducts)
+
