@@ -90,9 +90,28 @@ const addToCart = (id) => {
   } else {
     cart.push({id:id,quantity:1})
   }
-  console.log(cart)
-
+  renderCart()
 }
+
+
+const renderCart = () => {
+  let html = ""
+  cart.forEach(item=> {
+    const product = products.find(p=> p.id === item.id)
+    html += `
+    <div class = "cart-item">
+    <img src = "${product.thumbnail}">
+    <p>${product.title}</p>
+    <p>${product.price}</p>
+    <p>${item.quantity}</p>
+    </div>
+    `
+  })
+   cartEl.innerHTML = html
+  
+}
+
+
 
 
 
