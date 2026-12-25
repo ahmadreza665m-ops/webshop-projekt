@@ -9,7 +9,9 @@ const statusEl = document.getElementById("status");
 const orderEl = document.getElementById("order");
 
 let products = [];
-let cart = [];
+// Hämtar sparad kundvagn, omvandlar texten till en array.
+// Om ingen sparad kundvagn finns, skapas en tom array.
+let cart = JSON.parse(localStorage.getItem ("cart")|| [])
 
 const loadproducts = async () => {
   try {
@@ -20,6 +22,7 @@ const loadproducts = async () => {
     products = data.products
     renderProducts(products)
     showcategories()
+    renderCart()
 
   } catch (error) {
     statusEl.textContent = error.message;
@@ -90,12 +93,16 @@ const addToCart = (id) => {
   } else {
     cart.push({id:id,quantity:1})
   }
+  // Sparar kundvagnen under namnet "cart" i webbläsaren.
+// JSON.stringify omvandlar arrayen till text så att den kan sparas.
+  localStorage.setItem("cart", JSON.stringify(cart))
   renderCart()
 }
 
 
 const renderCart = () => {
   let html = ""
+  let total = 0
   cart.forEach(item=> {
     const product = products.find(p=> p.id === item.id)
     html += `
@@ -106,11 +113,12 @@ const renderCart = () => {
     <p>${item.quantity}</p>
     </div>
     `
+    total += product.price * item.quantity
   })
    cartEl.innerHTML = html
+   totalEl.textContent= `${total} USD`
   
 }
-
 
 
 
