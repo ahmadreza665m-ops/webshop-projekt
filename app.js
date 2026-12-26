@@ -126,8 +126,23 @@ const renderCart = () => {
 
 
 
+
+
 categoryEl.addEventListener("change",updateProducts)
 sortEl.addEventListener("change",updateProducts)
+orderEl.addEventListener("click",()=>{
+  if(cart.length === 0) {
+    ("kundvagn är tom")
+    return
+  }
+  alert ("Tack för din beställning")
+  cart = []
+  //Sparar den tomma kundvagnen så att produkterna inte kommer tillbaka när sidan uppdateras.
+  // json.stringyfy används för att localstore kan spara bara text och inte array
+  localStorage.setItem("cart",JSON.stringify(cart))
+  renderCart()
+  
+})
 
 
 
